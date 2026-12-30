@@ -93,6 +93,9 @@ impl App {
     }
     /// So many desktops further, but not past the last or the first one.
     pub fn next_desk(&mut self, by: isize) {
+        if self.st.desks.all.is_empty() {
+            return;
+        }
         let now = self.st.desks.shown as isize;
         let to = (now + by).clamp(0, self.st.desks.all.len() as isize - 1);
         if to != now {
